@@ -38,3 +38,8 @@ chmod +x tests/load_test.sh
 docker compose restart postgres backend
 # Seeded and created student records remain preserved in postgres_data
 ```
+
+
+
+## kill container 
+PID=$(docker inspect -f '{{.State.Pid}}' ccp-backend) && echo "Killing PID: $PID" && sudo kill -9 "$PID"
