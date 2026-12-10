@@ -4,4 +4,4 @@ set -e
 python manage.py migrate --noinput
 python manage.py seed_data
 
-exec gunicorn --bind 0.0.0.0:8000 --workers 3 config.wsgi:application
+exec gunicorn --bind 0.0.0.0:8000 --workers 10 --threads 10 config.wsgi:application

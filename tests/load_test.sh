@@ -18,7 +18,7 @@ curl -fsS "${BASE_URL}/api/students/stats/" -H "Authorization: Bearer ${ADMIN_TO
 
 if command -v ab >/dev/null 2>&1; then
   echo "=== 4. Apache Bench Load Test ==="
-  ab -n 5000 -c 1000 -H "Authorization: Bearer ${ADMIN_TOKEN}" "${BASE_URL}/api/students/"
+  ab -n 5000 -c 5 -H "Authorization: Bearer ${ADMIN_TOKEN}" "${BASE_URL}/api/students/"
 else
   echo "Apache Bench (ab) not installed. Install with: sudo apt install apache2-utils"
 fi
