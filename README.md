@@ -6,7 +6,7 @@ Simple 3-container web application for managing students, containerized with Doc
 
 Only **frontend** (Nginx) is exposed to the host (`9200:80`). All other services communicate internally over Docker networks:
 
-- **frontend**: Nginx container serving the React.js (Vite) SPA (`/`) and reverse-proxying `/api/` and `/admin/` to `backend` (`frontend_net`).
+- **frontend**: Nginx container serving the React.js (Vite) SPA (`/`) and reverse-proxying `/api/` to `backend` (`frontend_net`).
 - **backend**: Django REST Framework + Gunicorn running as non-root `appuser` (`frontend_net` & `backend_net`).
 - **postgres**: PostgreSQL 15 with `postgres_data` persistent volume, strictly isolated on `backend_net` (`internal: true`).
 
@@ -42,4 +42,4 @@ docker compose restart postgres backend
 
 
 ## kill container 
-PID=$(docker inspect -f '{{.State.Pid}}' ccp-backend) && echo "Killing PID: $PID" && sudo kill -9 "$PID"
+sudo kill -9 "$(docker inspect -f '{{.State.Pid}}' ccp-backend)"
