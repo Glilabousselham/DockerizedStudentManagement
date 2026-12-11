@@ -591,8 +591,14 @@ tbody tr:last-child td {
 }
 
 .actions-col {
-  display: flex;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.actions-group {
+  display: inline-flex;
   gap: 6px;
+  align-items: center;
   justify-content: flex-end;
 }
 

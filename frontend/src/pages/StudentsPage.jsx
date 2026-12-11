@@ -158,21 +158,23 @@ export default function StudentsPage() {
                       </span>
                     </td>
                     <td className="actions-col">
-                      <button
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => {
-                          setEditingStudent(s);
-                          setModalOpen(true);
-                        }}
-                      >
-                        Modifier
-                      </button>{" "}
-                      <button
-                        className="btn btn-danger btn-sm"
-                        onClick={() => setDeletingStudent(s)}
-                      >
-                        Supprimer
-                      </button>
+                      <div className="actions-group">
+                        <button
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => {
+                            setEditingStudent(s);
+                            setModalOpen(true);
+                          }}
+                        >
+                          Modifier
+                        </button>
+                        <button
+                          className="btn btn-danger btn-sm"
+                          onClick={() => setDeletingStudent(s)}
+                        >
+                          Supprimer
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

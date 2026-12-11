@@ -21,7 +21,7 @@ services:
     build: ./backend
     restart: always
     env_file: .env
-    image: cpp-backend:latest
+    image: ccp-backend:latest
     container_name: ccp-backend
     depends_on:
       postgres:
@@ -40,7 +40,7 @@ services:
     build: ./frontend
     restart: always
     env_file: .env
-    image: cpp-frontend:latest
+    image: ccp-frontend:latest
     container_name: ccp-frontend
     ports:
       - "127.0.0.1:${APP_PORT}:80"
